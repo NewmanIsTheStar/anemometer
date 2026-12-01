@@ -75,10 +75,8 @@ body {
           </tr>
       </form>
   </table>
+  <p style="font-size: small;">GPIOs with ADCs capable of reading the anemometer are: 26, 27 and 28.</p> 
 </div>
-<br>
-<p style="font-size: small;">GPIOs with ADCs capable of reading the anemometer are: 26, 27 and 28.</p> 
-
 </body>
 </html> 
   

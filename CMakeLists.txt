@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.13..3.27)
 
 # =========================================================================================
 # Set release version
-set(APP_VERSION "00.00.01")
+set(APP_VERSION "00.00.05")
 
 # Set build type
 set(CMAKE_BUILD_TYPE "Debug")
@@ -59,7 +59,7 @@ unset(picotool_DIR CACHE)
 # Initialize sdk for entire project
 set(SKIP_PICO_MALLOC 1)
 include("${PICO_SDK_PATH}/pico_sdk_init.cmake")
-project(pluto_hello_world C CXX ASM)                  # <=== project name must be explicitly set here
+project(anemometer C CXX ASM)                  # <=== project name must be explicitly set here
 pico_sdk_init()
 
 # Create "generated" directory

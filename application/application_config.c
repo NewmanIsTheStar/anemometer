@@ -48,9 +48,10 @@ void appcfg_blank_to_v1(void *previous_config)
         cfg->version = 1;
         
         //home controller
-        cfg->hello_world_config_variable[0] = 0;
-        sprintf(cfg->hello_world_config_variable, "Hello World");
-               
+        cfg->anemometer_remote_enable = 0;   //TODO: remove references to remote as not needed (we are the remote)
+        cfg->anemometer_remote_ip[0] = 0;
+        cfg->anemometer_adc_gpio = -1; 
+        cfg->anemometer_enable = 1;               
     }
     else
     {

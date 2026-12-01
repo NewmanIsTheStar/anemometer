@@ -17,6 +17,9 @@
 #include "system_web.h"
 #include "application_web.h"
 #include "shell.h"
+#include "config.h"
+#include "utility.h"
+#include "system_cgi.h"
 
 
 
@@ -25,11 +28,68 @@ extern APP_WEB_VARIABLES_T app_web;
 extern SYS_WEB_VARIABLES_T sys_web;
 extern WORKER_TASK_T worker_tasks[];
 
-extern char current_calendar_web_page[50];
+// extern char current_calendar_web_page[50];
 
+
+// /*!
+//  * \brief cgi handler
+//  *
+//  * \param[in]  iIndex       index of cgi handler in cgi_handlers table
+//  * \param[in]  iNumParams   number of parameters
+//  * \param[in]  pcParam      parameter name
+//  * \param[in]  pcValue      parameter value 
+//  * 
+//  * \return nothing
+//  */
+// const char * cgi_anemometer_settings(int iIndex, int iNumParams, char *pcParam[], char *pcValue[], WEB_SESSION_STATE_T *connection_state)
+// {
+//     int i = 0;
+//     char *param = NULL;
+//     char *value = NULL;
+       
+//     //dump_parameters(iIndex, iNumParams, pcParam, pcValue);
+
+//     // set off by default
+//     // cfg->anemometer_remote_enable  = 0; 
+
+//     i = 0;
+//     while (i < iNumParams)
+//     {
+//         param = pcParam[i];
+//         value = pcValue[i];
+
+//         if (param && value)
+//         {
+//             //printf("Parameter: %s has Value: %s\n", param, value);
+
+//             if (strcasecmp("anip", param) == 0)
+//             {
+//                 STRNCPY(cfg->anemometer_remote_ip, value, sizeof(cfg->anemometer_remote_ip));
+//             }
+            
+//             if (strcasecmp("anen", param) == 0)
+//             {
+//                 if (value[0])
+//                 {
+//                     cfg->anemometer_remote_enable = 1;
+//                 } 
+//                 else
+//                 {
+//                     cfg->anemometer_remote_enable = 0;  // this should never happen, since the parameter is only passed if "on"
+//                 }   
+//             } 
+//         }
+
+//         i++;
+//     }
+
+//     // Send the next page back to the user
+//     config_changed();
+//     return "/weather.shtml";   //TODO: WTF?!!!
+// }
 
 /*!
- * \brief cgi handler   
+ * \brief cgi handler
  *
  * \param[in]  iIndex       index of cgi handler in cgi_handlers table
  * \param[in]  iNumParams   number of parameters
@@ -38,17 +98,16 @@ extern char current_calendar_web_page[50];
  * 
  * \return nothing
  */
-const char * cgi_hello_wworld_handler(int iIndex, int iNumParams, char *pcParam[], char *pcValue[], WEB_SESSION_STATE_T *connection_state)
+const char * cgi_anemometer_gpio_handler(int iIndex, int iNumParams, char *pcParam[], char *pcValue[], WEB_SESSION_STATE_T *connection_state)
 {
     int i = 0;
-    //int whole_part = 0;
-    //int tenths_part = 0;
     char *param = NULL;
     char *value = NULL;
-    //int new_value = 0;
-
+    int len = 0;
+    int temp = 0;
        
-    //dump_parameters(iIndex, iNumParams, pcParam, pcValue);
+
+    dump_parameters(iIndex, iNumParams, pcParam, pcValue);
 
     i = 0;
     while (i < iNumParams)
@@ -58,45 +117,41 @@ const char * cgi_hello_wworld_handler(int iIndex, int iNumParams, char *pcParam[
 
         if (param && value)
         {
-            //printf("Parameter: %s has Value: %s\n", param, value);
-            if (strcasecmp("world", param) == 0)
+            printf("Parameter: %s has Value: %s\n", param, value);    
+
+            len = strlen(param);
+
+            if (strcasecmp("angpio", param) == 0)
             {
-                // Example 1: in this exmple we store the value of parameter x in the application configuration
-                sscanf(value, "%s", cfg->hello_world_config_variable); 
-                urldecode(cfg->hello_world_config_variable, cfg->hello_world_config_variable);
-                if (strcasecmp(cfg->hello_world_config_variable, "Hello World") == 0)
-                {
-                    snprintf(app_web.hello_world_web_variable, sizeof(app_web.hello_world_web_variable), "User entered the correct response: %s\n", cfg->hello_world_config_variable);
-                    printf("User entered the correct response: %s\n", cfg->hello_world_config_variable);
-                    shell_printf("User entered the correct response: %s\n", cfg->hello_world_config_variable);
-                    
-                }
-                else
-                {
-                    snprintf(app_web.hello_world_web_variable, sizeof(app_web.hello_world_web_variable), "User entered an incorrect response: %s\n", cfg->hello_world_config_variable);                   
-                    printf("User entered an incorrect response: %s\n", cfg->hello_world_config_variable);
-                    shell_printf("User entered an incorrect response: %s\n", cfg->hello_world_config_variable);
-                }
+                if (!strcasestr(value, "none"))
+                { 
+                    sscanf(value, "%d", &temp);
 
-                // Example 2: in this exmple we store the value of parameter x in the connection_state structure
-                // this structure is passed to subsequent SSI / CGI function calls for this web page
-                // thus enabling behavior to be altered based on prior user actions  
-                sscanf(value, "%d", &(connection_state->hello_world_state_variable));                                 
-            }                 
+                    //if (gpio_valid(temp))  // TODO: add generic ADC handling to gpio_valid
+                    if ((temp == 26) ||  //ADC0
+                        (temp == 27) ||  //ADC1
+                        (temp == 28))    //ADC2
+                    {
+                        cfg->anemometer_adc_gpio = temp;
+                    }
+                }                
+            }                                           
         }
-
         i++;
     }
 
+    // write config changes to flash
+    config_changed();
+ 
     // Send the next page back to the user
-    return "/hello_world_edit.shtml";
+    return "/a_gpio.shtml";    
 }
-
 
 
 static const MY_CGI_T application_cgi_handlers[] = 
 {
-    {"/cgi_hello_world.shtml",         cgi_hello_wworld_handler},  
+    // {"/cgi_anemometer.shtml",           cgi_anemometer_settings},     
+    {"/cgi_a_gpio.shtml",               cgi_anemometer_gpio_handler},  
         
 };
 

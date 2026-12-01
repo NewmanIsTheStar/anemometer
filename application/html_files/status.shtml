@@ -68,14 +68,33 @@ body {
   </div>
 
 <div class="main">
-  <h2>Status</h2>  
+  <h2>Anemometer Status</h2>  
   <table>
     <tr>
       <td font-weight: bold; colspan="2"><!--#status--></td>
     </tr>
     <tr>
       <td colspan="2">&nbsp;</td> 
-    </tr>          
+    </tr>      
+    <tr>
+      <td>Local Time</td>
+      <td><!--#ltme--></td>
+    </tr>
+    <tr>
+      <td>Wind Speed</td>
+      <td><!--#wind--> <!--#spdu--></td>            
+    </tr>
+    <tr>
+      <td>ADC Minimum</td>
+      <td><!--#adcmin--></td>
+    </tr>
+    <tr>
+      <td>ADC Maximum</td>
+      <td><!--#adcmax--></td>
+    </tr>    
+    <tr>
+      <td colspan="2">&nbsp;</td> 
+    </tr>     
     <tr>
       <td>Network Time</td>
       <td><!--#time--></td>
@@ -85,7 +104,7 @@ body {
       <td><!--#dogtme--></td>
     </tr>
     <tr>
-      <td>Up time</td>
+      <td>Up time:</td>
       <td><!--#uptme--></td>
     </tr>         
     <tr>

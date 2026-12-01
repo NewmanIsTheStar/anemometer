@@ -31,23 +31,60 @@ extern APP_CONFIG_T config;
 u16_t application_ssi_handler(int iIndex, char *pcInsert, int iInsertLen, void *connection_state)
 {
     size_t printed;
-
+    long temp;
+    int i;
+    
     switch(iIndex) 
     {
         // *** application  SSI start ***
 
-        case SSI_hello:  // hello world example SSI
+        case SSI_wind: // wind
         {
-            printed = snprintf(pcInsert, iInsertLen, "%s", app_web.hello_world_web_variable);    
-        }
-        break; 
+            i = app_web.anemometer_wind_speed;
 
-        case SSI_world:  // hello world example SSI
+            if (!sys->use_archaic_units)
+            {
+                printed = snprintf(pcInsert, iInsertLen, "%d.%d", i/10, i%10); 
+            }
+            else
+            {
+                temp = (i*3281 + 500)/1000;
+                printed = snprintf(pcInsert, iInsertLen, "%ld.%ld", temp/10, temp%10);
+            }              
+        } 
+        break;    
+        case SSI_anip: // anemometer ip address           
         {
-            printed = snprintf(pcInsert, iInsertLen, "%s", cfg->hello_world_config_variable);    
+            printed = snprintf(pcInsert, iInsertLen, "%s", cfg->anemometer_remote_ip); 
         }
-        break;       
-                                 
+        break;
+        case SSI_anen: // anemometer enable
+        {
+            printed = snprintf(pcInsert, iInsertLen, "%s", cfg->anemometer_remote_enable?"checked":""); 
+        }
+        break;   
+        case SSI_adcmin: // adc minimum value           
+        {
+            printed = snprintf(pcInsert, iInsertLen, "%d", app_web.anemometer_adc_min); 
+        }
+        break;
+        case SSI_adcmax: // adc maximum value           
+        {
+            printed = snprintf(pcInsert, iInsertLen, "%d", app_web.anemometer_adc_max); 
+        }
+        break;     
+        case SSI_angpio:
+        {
+            if (gpio_valid(cfg->anemometer_adc_gpio))
+            {
+                printed = snprintf(pcInsert, iInsertLen, "%d", cfg->anemometer_adc_gpio);
+            }
+            else
+            {
+                printed = snprintf(pcInsert, iInsertLen, "none");
+            }
+        }        
+        break;                                 
 
          // *** application  SSI end ***
         /************************************************************************************************/

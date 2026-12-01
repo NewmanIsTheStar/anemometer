@@ -9,8 +9,12 @@
     4. Use a backslash on every line except the last line when defining the tags
 */
 #define APPLICATION_SSI_TAGS \
-    x(hello)   \
-    x(world)
+    x(wind)      \
+    x(anip)      \
+    x(anen)      \
+    x(adcmin)    \
+    x(adcmax)    \
+    x(angpio)  
   
     u16_t application_ssi_handler(int iIndex, char *pcInsert, int iInsertLen, void *connection_state);
 

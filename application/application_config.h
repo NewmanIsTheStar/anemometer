@@ -8,7 +8,7 @@
 
 #include <limits.h>
 
-#define APP_CONFIG_FILE_NAME "hello-world.cfg"
+#define APP_CONFIG_FILE_NAME "anemometer.cfg"
 
 typedef enum
 {
@@ -32,7 +32,10 @@ typedef enum
 typedef struct
 {   
     int version;        
-    char hello_world_config_variable[64];   // example configtuion variable
+    int anemometer_remote_enable;
+    char anemometer_remote_ip[32];
+    int anemometer_adc_gpio; 
+    int anemometer_enable;
     uint16_t crc;
         
 } APP_CONFIG_T;

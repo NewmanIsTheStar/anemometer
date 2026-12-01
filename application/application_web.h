@@ -9,7 +9,10 @@
 
 typedef struct APP_WEB_VARIABLES
 {
-  char hello_world_web_variable[128];   // example web variable          
+  char led_last_request_ip[32];  
+  int anemometer_wind_speed;
+  int anemometer_adc_min;
+  int anemometer_adc_max;        
 } APP_WEB_VARIABLES_T;                  //remember to add initialization code when adding to this structure !!!
 
 typedef struct 

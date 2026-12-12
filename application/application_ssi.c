@@ -28,12 +28,14 @@ extern APP_CONFIG_T config;
 
 
 
-u16_t application_ssi_handler(int iIndex, char *pcInsert, int iInsertLen, void *connection_state)
+u16_t application_ssi_handler(int iIndex, char *pcInsert, int iInsertLen, void *connection_state, int *error_status)
 {
     size_t printed;
     long temp;
     int i;
     
+    *error_status = 0;
+
     switch(iIndex) 
     {
         // *** application  SSI start ***
@@ -91,7 +93,8 @@ u16_t application_ssi_handler(int iIndex, char *pcInsert, int iInsertLen, void *
 
         default:
         {
-            printed = snprintf(pcInsert, iInsertLen, "Unhandled SSI tag");    
+            printed = snprintf(pcInsert, iInsertLen, "Unhandled SSI tag");   
+            *error_status = 1; 
         }
         break;                 
     }
